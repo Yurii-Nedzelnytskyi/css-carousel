@@ -1,0 +1,78 @@
+body {
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+}
+
+.carousel {
+  display: flex;
+  margin: auto;
+  width: max-content;
+}
+
+[name=slide] {
+  display: none;
+}
+
+.track {
+  overflow: hidden;
+  width: 400px;
+  height: 300px;
+}
+
+.slides {
+  display: flex;
+  width: 400px;
+  /* overflow: auto; */
+  transition: 1s;
+}
+
+.slide {
+  width: 400px;
+  height: 300px;
+  background: linear-gradient(45deg, lightblue, lightcoral);
+  font-size: 70px;
+  align-content: center;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.button {
+  align-content: center;
+  background-color: #eee;
+  padding: 30px;
+  cursor: pointer;
+  transition: 300ms;
+  display: none;
+  user-select: none;
+
+  &:hover {
+    background-color: #ccc;
+  }
+}
+
+#slide1:checked~.prev[for=slide7],
+#slide2:checked~.prev[for=slide1],
+#slide3:checked~.prev[for=slide2],
+#slide4:checked~.prev[for=slide3],
+#slide5:checked~.prev[for=slide4],
+#slide6:checked~.prev[for=slide5],
+#slide7:checked~.prev[for=slide6],
+#slide1:checked~.next[for=slide2],
+#slide2:checked~.next[for=slide3],
+#slide3:checked~.next[for=slide4],
+#slide4:checked~.next[for=slide5],
+#slide5:checked~.next[for=slide6],
+#slide6:checked~.next[for=slide7],
+#slide7:checked~.next[for=slide1]
+{
+  display: block;
+}
+
+#slide1:checked~.track>.slides { translate: 0;}
+#slide2:checked~.track>.slides { translate: -400px;}
+#slide3:checked~.track>.slides { translate: -800px;}
+#slide4:checked~.track>.slides { translate: -1200px;}
+#slide5:checked~.track>.slides { translate: -1600px;}
+#slide6:checked~.track>.slides { translate: -2000px;}
+#slide7:checked~.track>.slides { translate: -2400px;}
